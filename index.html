@@ -1,83 +1,105 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>극단 VLog</title>
 
-  <!-- 🌟 구글 폰트 추가 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
     rel="stylesheet">
 
   <style>
-    /* --- 🌟 1. 테마 변수 설정 (공연장 컨셉) --- */
-    :root {
-      --bg-primary: #ffffff;
-      --bg-secondary: #f4f1ea;
-      --bg-tertiary: #faf9f6;
-      --bg-card: #ffffff;
-      --bg-badge: #eeeeee;
-
-      --text-primary: #2b2b2b;
-      --text-secondary: #555555;
-      --text-muted: #888888;
-      --text-heading: #111111;
-
-      --border-color: #dcdcdc;
-      --border-light: #eaeaea;
-
-      --accent-color: #111111;
-      --accent-text: #ffffff;
-      --theatre-gold: #c5a059;
-      --theatre-gold-light: #e6c875;
-
-      --glow-color: rgba(197, 160, 89, 0.3);
-      --shadow-color: rgba(0, 0, 0, 0.08);
-      --modal-overlay: rgba(0, 0, 0, 0.6);
+    /* =========================================================
+       1. 테마 — 🟢 에메랄드(다크) / 🩷 핑크(라이트)
+          두 주인공의 색을 테마로 : 토글 한 번에 에메랄드 ↔ 핑크
+       ========================================================= */
+    :root,
+    [data-theme="dark"] {
+      --bg: #070b09;
+      --bg-soft: #0c1410;
+      --bg-card: #0f1813;
+      --text: #e3ece6;
+      --text-sub: #9fb1a6;
+      --text-muted: #62756a;
+      --heading: #f2fbf5;
+      --line: rgba(160, 230, 190, 0.1);
+      --line-strong: rgba(63, 214, 128, 0.42);
+      --accent: #3fd680;
+      --accent-deep: #0f7a45;
+      --accent-soft: rgba(63, 214, 128, 0.1);
+      --accent-glow: rgba(63, 214, 128, 0.35);
+      --gold: #d6b86a;
+      --sub-accent: #f3a6c8;
+      --shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      --overlay: rgba(3, 8, 5, 0.9);
+      --tabs-bg: rgba(7, 11, 9, 0.8);
+      --city-1: rgba(63, 214, 128, 0.06);
+      --city-2: rgba(63, 214, 128, 0.11);
+      --city-3: rgba(63, 214, 128, 0.2);
+      --city-edge: rgba(120, 255, 180, 0.55);
     }
 
-    [data-theme="dark"] {
-      --bg-primary: #0a0a0a;
-      --bg-secondary: #141414;
-      --bg-tertiary: #1a1a1a;
-      --bg-card: #151515;
-      --bg-badge: #2a2a2a;
-
-      --text-primary: #e0e0e0;
-      --text-secondary: #aaaaaa;
-      --text-muted: #777777;
-      --text-heading: #ffffff;
-
-      --border-color: #333333;
-      --border-light: #222222;
-
-      --accent-color: #c5a059;
-      --accent-text: #000000;
-
-      --glow-color: rgba(197, 160, 89, 0.15);
-      --shadow-color: rgba(0, 0, 0, 0.8);
-      --modal-overlay: rgba(0, 0, 0, 0.9);
+    [data-theme="light"] {
+      --bg: #fdf6f8;
+      --bg-soft: #f8ebf0;
+      --bg-card: #ffffff;
+      --text: #3a2530;
+      --text-sub: #7a5d6a;
+      --text-muted: #b095a2;
+      --heading: #2c1320;
+      --line: rgba(120, 40, 80, 0.1);
+      --line-strong: rgba(214, 92, 150, 0.45);
+      --accent: #d65c96;
+      --accent-deep: #a8336b;
+      --accent-soft: rgba(214, 92, 150, 0.09);
+      --accent-glow: rgba(240, 140, 190, 0.4);
+      --gold: #b8914a;
+      --sub-accent: #2fae6a;
+      --shadow: 0 22px 45px rgba(150, 60, 100, 0.13);
+      --overlay: rgba(60, 20, 40, 0.7);
+      --tabs-bg: rgba(253, 246, 248, 0.85);
+      --city-1: rgba(214, 92, 150, 0.06);
+      --city-2: rgba(214, 92, 150, 0.1);
+      --city-3: rgba(214, 92, 150, 0.17);
+      --city-edge: rgba(230, 120, 170, 0.55);
     }
 
     * {
       box-sizing: border-box;
       font-family: 'Noto Sans KR', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
-      background: var(--bg-primary);
-      color: var(--text-primary);
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       overflow-x: hidden;
-      transition: background-color 0.6s ease, color 0.6s ease;
       word-break: keep-all;
+      transition: background-color 0.8s ease, color 0.8s ease;
+    }
+
+    body.intro-playing {
+      overflow: hidden;
+    }
+
+    /* 위에서 내려오는 에메랄드(핑크) 빛 */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% -8%, var(--accent-glow), transparent 70%),
+        radial-gradient(ellipse 40% 30% at 100% 100%, var(--accent-soft), transparent 70%);
+      opacity: 0.55;
+      transition: background 0.8s;
     }
 
     h1,
@@ -87,98 +109,235 @@
       font-family: 'Hahmlet', serif;
     }
 
-    /* --- 🎭 인트로 커튼 애니메이션 --- */
-    #intro-curtain {
+    .en {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* =========================================================
+       2. 인트로 — 어둠 속에서 에메랄드 시티가 떠오름
+       ========================================================= */
+    #intro {
       position: fixed;
       inset: 0;
       z-index: 99999;
-      display: flex;
-      pointer-events: none;
-      background: transparent;
-    }
-
-    .curtain-panel {
-      width: 50%;
-      height: 100%;
-      background: #050505;
-      transition: transform 1.8s cubic-bezier(0.77, 0, 0.175, 1);
-      position: relative;
+      cursor: pointer;
+      background: radial-gradient(ellipse at 50% 100%, #0b2a1a 0%, #040806 60%);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      transition: opacity 1.1s ease, transform 1.4s cubic-bezier(.7, 0, .2, 1);
     }
 
-    .curtain-left {
-      border-right: 2px solid var(--theatre-gold);
-      transform-origin: left;
-    }
-
-    .curtain-right {
-      border-left: 2px solid var(--theatre-gold);
-      transform-origin: right;
-    }
-
-    .curtain-text {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      color: var(--theatre-gold);
-      font-size: clamp(1.2rem, 5vw, 2rem);
-      font-weight: 600;
-      letter-spacing: 2px;
-      white-space: normal;
-      text-align: center;
-      width: 90%;
-      z-index: 100000;
-      transition: opacity 0.8s ease;
-      text-shadow: 0 0 20px rgba(197, 160, 89, 0.5);
-    }
-
-    body.show-started .curtain-left {
-      transform: translateX(-100%);
-    }
-
-    body.show-started .curtain-right {
-      transform: translateX(100%);
-    }
-
-    body.show-started .curtain-text {
+    body.show-started #intro {
       opacity: 0;
+      transform: scale(1.12);
+      pointer-events: none;
     }
 
-    /* --- 다크모드 토글 버튼 --- */
+    #intro .intro-city {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 55vh;
+      transform: translateY(100%);
+      animation: cityRise 2s cubic-bezier(.2, .8, .2, 1) 0.2s forwards;
+    }
+
+    #intro .intro-city svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes cityRise {
+      to { transform: translateY(0); }
+    }
+
+    #intro .intro-glow {
+      position: absolute;
+      left: 50%;
+      bottom: 10vh;
+      width: 90vmin;
+      height: 90vmin;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(63, 214, 128, 0.35), transparent 60%);
+      opacity: 0;
+      animation: fadeIn 2s ease 1s forwards;
+    }
+
+    .intro-text {
+      position: relative;
+      text-align: center;
+      color: #dff5e8;
+      z-index: 2;
+      margin-bottom: 18vh;
+      padding: 0 20px;
+    }
+
+    .intro-text .pre {
+      font-size: 0.78rem;
+      color: #8fd6ad;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.6s forwards;
+    }
+
+    .intro-text .title {
+      display: block;
+      margin: 18px 0 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2.4rem, 11vw, 5rem);
+      letter-spacing: 0.22em;
+      line-height: 1;
+      padding-left: 0.22em;
+      color: #eafff2;
+      text-shadow: 0 0 30px rgba(63, 214, 128, 0.7), 0 0 80px rgba(63, 214, 128, 0.35);
+      opacity: 0;
+      animation: titleIn 1.6s cubic-bezier(.2, .8, .2, 1) 1s forwards;
+    }
+
+    .intro-text .sub {
+      font-family: 'Hahmlet', serif;
+      font-size: 0.95rem;
+      color: #b7d9c5;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.8s forwards;
+    }
+
+    .intro-text .tap {
+      margin-top: 34px;
+      font-size: 0.68rem;
+      color: #6fae8a;
+      opacity: 0;
+      animation: fadeUp 1s ease 2.4s forwards;
+    }
+
+    @keyframes titleIn {
+      from { opacity: 0; letter-spacing: 0.6em; filter: blur(8px); }
+      to { opacity: 1; letter-spacing: 0.22em; filter: blur(0); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* =========================================================
+       3. 헤더 — 로고 + 에메랄드 시티 실루엣 (3D 패럴랙스)
+       ========================================================= */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 54px 20px 110px;
+      overflow: hidden;
+    }
+
+    .city {
+      position: absolute;
+      left: -5%;
+      right: -5%;
+      bottom: 0;
+      height: 150px;
+      pointer-events: none;
+      transition: transform 0.25s ease-out;
+    }
+
+    .city svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .city path {
+      transition: fill 0.8s, stroke 0.8s;
+    }
+
+    .city-1 path { fill: var(--city-1); }
+    .city-2 path { fill: var(--city-2); }
+    .city-3 path { fill: var(--city-3); stroke: var(--city-edge); stroke-width: 1; }
+
+    header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 40px;
+      background: linear-gradient(transparent, var(--bg));
+      pointer-events: none;
+    }
+
     .theme-toggle {
       position: absolute;
-      top: 25px;
+      top: 20px;
       right: 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--theatre-gold);
-      border-radius: 50%;
-      width: 45px;
-      height: 45px;
-      cursor: pointer;
+      z-index: 5;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      box-shadow: 0 0 15px var(--glow-color);
-      z-index: 100;
-      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      gap: 8px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 30px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: border-color 0.4s, box-shadow 0.4s;
     }
 
     .theme-toggle:hover {
-      transform: rotate(180deg) scale(1.1);
-      box-shadow: 0 0 25px var(--theatre-gold);
+      box-shadow: 0 0 18px var(--accent-glow);
     }
 
-    /* --- 헤더 --- */
-    header {
-      background: radial-gradient(circle at 50% 0%, var(--bg-secondary), var(--bg-primary));
-      padding: 40px 20px 20px;
-      text-align: center;
-      border-bottom: 1px solid var(--border-color);
+    .toggle-orb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3fd680 50%, #f3a6c8 50%);
+      box-shadow: 0 0 10px var(--accent-glow);
+      transition: transform 0.8s cubic-bezier(.5, 1.6, .4, 1);
+    }
+
+    [data-theme="light"] .toggle-orb {
+      transform: rotate(180deg);
+    }
+
+    .header-eyebrow {
       position: relative;
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .logo-stage {
+      position: relative;
+      perspective: 900px;
     }
 
     .header-logo {
@@ -186,103 +345,167 @@
       width: auto;
       max-width: 100%;
       object-fit: contain;
-      margin: -70px 0;
+      margin: -60px 0;
       cursor: pointer;
-      filter: drop-shadow(0 10px 10px var(--shadow-color));
-      animation: stageFloat 4s ease-in-out infinite;
+      transition: transform 0.25s ease-out, filter 0.8s;
+      filter: drop-shadow(0 0 24px var(--accent-glow)) drop-shadow(0 14px 18px rgba(0, 0, 0, 0.3));
     }
 
-    @keyframes stageFloat {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-10px);
-      }
+    .deco-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 26px auto 0;
+      max-width: 300px;
+      position: relative;
     }
 
-    header p {
-      margin: 15px 0 0;
-      color: var(--theatre-gold);
-      font-size: 1.1rem;
-      font-weight: 600;
-      letter-spacing: -0.5px;
+    .deco-rule::before,
+    .deco-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line-strong));
     }
 
-    /* --- 탭 메뉴 (5개 탭을 위해 스크롤 지원 및 너비 조정) --- */
+    .deco-rule::after {
+      background: linear-gradient(90deg, var(--line-strong), transparent);
+    }
+
+    .deco-rule i {
+      width: 9px;
+      height: 9px;
+      transform: rotate(45deg);
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+      position: relative;
+    }
+
+    .deco-rule i::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      background: var(--accent);
+    }
+
+    .tagline {
+      position: relative;
+      margin: 16px 0 0;
+      font-family: 'Hahmlet', serif;
+      font-weight: 400;
+      font-size: 1.08rem;
+      color: var(--heading);
+    }
+
+    .now-playing {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding: 8px 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 30px;
+      background: var(--accent-soft);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .now-playing .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent-glow);
+      animation: pulse 2s infinite;
+    }
+
+    .now-playing b {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+      70% { box-shadow: 0 0 0 10px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    /* =========================================================
+       4. 탭
+       ========================================================= */
     .tabs {
       display: flex;
-      background: rgba(var(--bg-primary), 0.95);
+      justify-content: center;
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-color);
-      
-      /* 🌟 가로 스크롤 관련 속성 추가 */
-      overflow-x: auto; 
+      background: var(--tabs-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
       white-space: nowrap;
-      -webkit-overflow-scrolling: touch; /* 아이폰 등에서 부드러운 스크롤 */
+      -webkit-overflow-scrolling: touch;
     }
-    
+
     .tabs::-webkit-scrollbar {
-      display: none; /* 스크롤바는 숨겨서 깔끔하게 */
+      display: none;
     }
 
     .tab-btn {
-      /* 🌟 flex: 1을 지우고 아래 속성으로 억지로 줄어드는 현상 방지 */
-      flex: 1 0 auto; 
-      padding: 18px 15px; /* 좌우 여백을 늘려 글자 겹침 방지 */
-      
-      text-align: center;
-      cursor: pointer;
+      flex: 0 1 auto;
+      padding: 18px 22px;
       background: transparent;
       border: none;
       color: var(--text-muted);
       font-family: 'Hahmlet', serif;
-      font-weight: 600;
-      font-size: 1.05rem;
+      font-size: 1rem;
+      cursor: pointer;
       position: relative;
-      transition: color 0.4s;
+      transition: color 0.35s;
     }
 
     .tab-btn::after {
       content: '';
       position: absolute;
-      bottom: -1px;
       left: 50%;
-      transform: translateX(-50%);
+      bottom: -1px;
       width: 0;
-      height: 3px;
-      background: var(--theatre-gold);
-      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      transform: translateX(-50%);
+      transition: width 0.45s cubic-bezier(.4, 0, .2, 1);
     }
 
-    .tab-btn:hover,
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
     .tab-btn.active {
-      color: var(--theatre-gold);
+      color: var(--heading);
+      font-weight: 600;
     }
 
     .tab-btn.active::after {
-      width: 80%;
+      width: 55%;
     }
 
-    /* --- 콘텐츠 씬(Scene) 공통 --- */
+    /* =========================================================
+       5. 콘텐츠 공통
+       ========================================================= */
     .content-area {
-      padding: 50px 20px;
-      max-width: 800px;
+      padding: 64px 20px 90px;
+      max-width: 780px;
       margin: 0 auto;
       width: 100%;
       flex-grow: 1;
-      transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
-    }
-
-    .content-area.scene-changing {
-      opacity: 0;
-      transform: scale(0.98);
+      perspective: 1600px;
     }
 
     .tab-content {
@@ -293,166 +516,329 @@
       display: block;
     }
 
-    h2 {
-      font-size: 1.8rem;
-      text-align: center;
-      margin: 0 0 40px 0;
-      color: var(--text-heading);
-      position: relative;
-      word-break: keep-all;
+    .content-area.scene-out .tab-content.active {
+      opacity: 0;
+      transform: translateY(-10px);
+      filter: blur(3px);
+      transition: opacity 0.3s, transform 0.3s, filter 0.3s;
     }
 
-    h2::after {
+    .tab-content.entering {
+      animation: sceneIn 0.9s cubic-bezier(.2, .7, .2, 1) both;
+      transform-origin: 50% 0;
+    }
+
+    @keyframes sceneIn {
+      from { opacity: 0; transform: rotateX(-8deg) translateY(30px); filter: blur(4px); }
+      to { opacity: 1; transform: none; filter: blur(0); }
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 0 0 46px;
+    }
+
+    .section-title .en {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--heading);
+      letter-spacing: -0.5px;
+    }
+
+    /* 아르데코 부채꼴 장식 */
+    .section-title::after {
       content: '';
       display: block;
-      width: 40px;
-      height: 3px;
-      background: var(--theatre-gold);
-      margin: 15px auto 0;
+      width: 64px;
+      height: 18px;
+      margin: 16px auto 0;
+      background:
+        repeating-conic-gradient(from -60deg at 50% 100%, var(--accent) 0 1.2deg, transparent 1.2deg 12deg);
+      -webkit-mask: radial-gradient(circle at 50% 100%, #000 17px, transparent 18px);
+      mask: radial-gradient(circle at 50% 100%, #000 17px, transparent 18px);
+      opacity: 0.8;
     }
 
     h3 {
-      color: var(--text-heading);
-      font-size: 1.4rem;
-      font-family: 'Hahmlet', serif;
-    }
-
-    /* --- [탭1] 배우 신청 --- */
-    .btn-ticket {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 25px;
-      background: linear-gradient(135deg, var(--theatre-gold), #aa7c11);
-      color: #000;
-      text-align: center;
-      text-decoration: none;
-      border-radius: 12px;
-      font-weight: 800;
+      color: var(--heading);
       font-size: 1.25rem;
-      margin-bottom: 50px;
+      font-weight: 600;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    [data-reveal].in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* 아르데코 모서리 장식 (카드 공통) */
+    .deco {
       position: relative;
-      box-shadow: 0 10px 30px var(--glow-color);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      overflow: hidden;
-      border: 2px dashed rgba(255, 255, 255, 0.4);
     }
 
-    .btn-ticket:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 40px var(--glow-color);
-    }
-
-    .btn-ticket::before {
+    .deco::before,
+    .deco::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: -150%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
-      transform: skewX(-20deg);
-      animation: ticketShine 4s infinite;
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--accent);
+      opacity: 0.7;
+      pointer-events: none;
+      transition: width 0.4s, height 0.4s, opacity 0.4s;
     }
 
-    @keyframes ticketShine {
-      0% {
-        left: -150%;
-      }
+    .deco::before {
+      top: 7px;
+      left: 7px;
+      border-right: none;
+      border-bottom: none;
+    }
 
-      30% {
-        left: 150%;
-      }
+    .deco::after {
+      bottom: 7px;
+      right: 7px;
+      border-left: none;
+      border-top: none;
+    }
 
-      100% {
-        left: 150%;
-      }
+    .deco:hover::before,
+    .deco:hover::after {
+      width: 30px;
+      height: 30px;
+      opacity: 1;
+    }
+
+    /* =========================================================
+       6. [탭1] 배우 신청
+       ========================================================= */
+    .ticket {
+      display: flex;
+      align-items: stretch;
+      text-decoration: none;
+      margin-bottom: 84px;
+      border: 1px solid var(--line-strong);
+      background:
+        radial-gradient(ellipse 80% 140% at 0% 0%, var(--accent-soft), transparent 60%),
+        var(--bg-card);
+      box-shadow: var(--shadow), 0 0 40px var(--accent-soft);
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    .ticket .shine {
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent-soft), rgba(255, 255, 255, 0.07), transparent);
+      transform: skewX(-20deg);
+      animation: sheen 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sheen {
+      0%, 60% { left: -60%; }
+      100% { left: 140%; }
+    }
+
+    .ticket-main {
+      flex: 1;
+      padding: 32px 30px;
+      transform: translateZ(30px);
+    }
+
+    .ticket-main .en {
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    .ticket-title {
+      display: block;
+      margin: 10px 0 6px;
+      font-family: 'Hahmlet', serif;
+      font-weight: 600;
+      font-size: 1.65rem;
+      color: var(--heading);
+    }
+
+    .ticket-sub {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    .ticket-stub {
+      width: 96px;
+      border-left: 1px dashed var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--accent);
+      transition: background 0.3s;
+    }
+
+    .ticket-stub small {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+    }
+
+    .ticket-stub span {
+      font-size: 1.4rem;
+      transition: transform 0.4s ease;
+    }
+
+    .ticket:hover .ticket-stub {
+      background: var(--accent-soft);
+    }
+
+    .ticket:hover .ticket-stub span {
+      transform: translateX(5px);
     }
 
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-bottom: 50px;
+      gap: 16px;
+      margin-bottom: 84px;
     }
 
     .feature-card {
-      background: var(--bg-card);
-      border-left: 4px solid var(--theatre-gold);
-      padding: 25px 20px;
-      box-shadow: 0 5px 20px var(--shadow-color);
-      transition: transform 0.3s ease, background 0.3s, box-shadow 0.3s;
+      background:
+        linear-gradient(160deg, var(--accent-soft), transparent 50%),
+        var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 34px 28px;
+      transform-style: preserve-3d;
+      transition: border-color 0.4s, box-shadow 0.4s;
     }
 
     .feature-card:hover {
-      transform: translateY(-8px);
-      background: var(--bg-tertiary);
-      box-shadow: 0 10px 30px var(--glow-color);
+      border-color: var(--line-strong);
+      box-shadow: 0 0 30px var(--accent-soft);
     }
 
-    .feature-icon {
-      font-size: 1.8rem;
-      margin-bottom: 10px;
+    .feature-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 18px;
+      text-shadow: 0 0 18px var(--accent-glow);
+      transform: translateZ(25px);
     }
 
     .feature-title {
       font-family: 'Hahmlet', serif;
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text-heading);
-      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--heading);
+      margin-bottom: 10px;
+      transform: translateZ(18px);
     }
 
     .feature-desc {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
+      font-size: 0.93rem;
+      color: var(--text-sub);
+      line-height: 1.7;
       margin: 0;
     }
 
     .highlight-box {
-      background: radial-gradient(circle at center, var(--bg-tertiary), var(--bg-primary));
-      border: 1px solid var(--theatre-gold);
-      padding: 40px 20px;
-      border-radius: 4px;
       text-align: center;
-      margin-bottom: 50px;
-      box-shadow: 0 10px 30px var(--shadow-color);
+      padding: 64px 24px;
+      margin-bottom: 84px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse 50% 70% at 50% 50%, var(--accent-soft), transparent 70%);
+    }
+
+    .highlight-box::before {
+      content: '“';
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      line-height: 0.6;
+      color: var(--accent);
+      margin-bottom: 18px;
+      text-shadow: 0 0 20px var(--accent-glow);
     }
 
     .highlight-quote {
       font-family: 'Hahmlet', serif;
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--theatre-gold);
-      margin: 0 0 15px 0;
-      line-height: 1.5;
+      font-size: 1.5rem;
+      color: var(--heading);
+      margin: 0 0 18px;
+      line-height: 1.55;
+    }
+
+    .highlight-box .desc {
+      font-size: 0.93rem;
+      color: var(--text-sub);
+      margin: 0 0 30px;
     }
 
     .insta-link {
-      display: inline-block;
-      background: var(--theatre-gold);
-      color: #000;
-      padding: 12px 24px;
-      border-radius: 25px;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--heading);
+      padding: 13px 28px;
+      border: 1px solid var(--line-strong);
+      border-radius: 40px;
       text-decoration: none;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      font-size: 0.92rem;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s;
     }
 
     .insta-link:hover {
-      transform: scale(1.05);
-      box-shadow: 0 5px 15px var(--glow-color);
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    /* 포스터 — 아치형 에메랄드 프레임 */
+    .poster-caption {
+      text-align: center;
+      margin: -24px 0 30px;
+      color: var(--text-sub);
+      font-size: 0.9rem;
     }
 
     .poster-wrapper {
-      position: relative;
-      padding: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 260px 260px 6px 6px;
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 15px 40px var(--shadow-color);
-      margin-bottom: 30px;
+      box-shadow: var(--shadow), 0 0 60px var(--accent-soft);
+      transform-style: preserve-3d;
+    }
+
+    .poster-wrapper .inner {
+      border-radius: 250px 250px 3px 3px;
+      overflow: hidden;
+      transform: translateZ(24px);
+      border: 1px solid var(--line);
     }
 
     .poster-img {
@@ -460,228 +846,150 @@
       display: block;
     }
 
-    /* --- 📸 [새 탭] GALLERY (갤러리 구조) --- */
+    /* =========================================================
+       7. [탭2] 갤러리 — 3D 회전 무대
+       ========================================================= */
+    .carousel-stage {
+      position: relative;
+      height: 300px;
+      perspective: 1200px;
+      margin: -10px -20px 10px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .carousel-stage:active {
+      cursor: grabbing;
+    }
+
+    .carousel-stage::after {
+      content: '';
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 14px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, var(--accent-glow), transparent 70%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .carousel-ring {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    .carousel-face {
+      position: absolute;
+      overflow: hidden;
+      background: var(--bg-soft);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .carousel-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .carousel-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0 0 56px;
+    }
+
     .gallery-section {
       margin-bottom: 50px;
     }
 
     .gallery-section h3 {
-      font-size: 1.4rem;
-      color: var(--theatre-gold);
-      border-left: 3px solid var(--theatre-gold);
-      padding-left: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
       margin-bottom: 20px;
+    }
+
+    .gallery-section h3 small {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.2em;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .gallery-section h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
     }
 
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      /* 모바일에서는 2칸씩 */
-      gap: 15px;
+      gap: 10px;
     }
 
     .gallery-item {
       aspect-ratio: 1 / 1;
-      /* 정사각형 비율 */
-      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 4px 15px var(--shadow-color);
       cursor: pointer;
-      background: var(--bg-secondary);
+      background: var(--bg-soft);
       position: relative;
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 0 var(--accent);
+      transition: box-shadow 0.4s;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover::after {
+      box-shadow: inset 0 0 0 2px var(--accent);
     }
 
     .gallery-item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.4s ease, filter 0.4s ease;
-    }
-
-    .gallery-item::after {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.5);
-      font-size: 2rem;
-      opacity: 0;
-      transition: transform 0.3s, opacity 0.3s;
-      pointer-events: none;
+      display: block;
+      transition: transform 0.7s cubic-bezier(.2, .7, .2, 1);
     }
 
     .gallery-item:hover img {
-      transform: scale(1.1);
-      filter: brightness(0.6);
-      /* 어두워지며 돋보기 표시 */
+      transform: scale(1.06);
     }
 
-    .gallery-item:hover::after {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    /* --- [탭3] 운영진 소개 (CAST) --- */
-    .cast-board {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 25px;
-    }
-
-    .cast-card {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      padding: 15px;
-      border-bottom: 1px solid var(--border-light);
-      border-left: 3px solid transparent;
-      cursor: pointer;
-      transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-    }
-
-    .cast-card:hover {
-      background: var(--bg-tertiary);
-      border-left: 3px solid var(--theatre-gold);
-      transform: translateY(-3px);
-    }
-
-    .cast-thumb {
-      width: 100px !important;
-      height: 100px !important;
-      border-radius: 50% !important;
-      object-fit: cover !important;
-      filter: grayscale(20%);
-      transition: filter 0.4s, transform 0.4s;
-    }
-
-    .cast-card:hover .cast-thumb {
-      filter: grayscale(0%);
-      transform: scale(1.05) rotate(3deg);
-    }
-
-    .cast-info {
-      flex: 1;
-      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .cast-card:hover .cast-info {
-      transform: translateX(12px);
-    }
-
-    .cast-info h4 {
-      font-family: 'Hahmlet', serif;
-      margin: 0 0 5px 0;
-      font-size: 1.4rem;
-      color: var(--text-heading);
-      transition: color 0.3s;
-    }
-
-    .cast-card:hover .cast-info h4 {
-      color: var(--theatre-gold);
-    }
-
-    .cast-info p {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--theatre-gold);
-      font-weight: 600;
-    }
-
-    /* --- [탭4] Q&A --- */
-    .script-qa {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 30px;
-      margin-bottom: 40px;
-      box-shadow: 0 5px 20px var(--shadow-color);
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    .qa-item {
-      margin-bottom: 25px;
-      border-bottom: 1px dashed var(--border-light);
-      padding-bottom: 20px;
-    }
-
-    .qa-item:last-child {
-      border: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .qa-q {
-      display: flex;
-      gap: 10px;
-      font-weight: 700;
-      color: var(--text-heading);
-      margin-bottom: 10px;
-    }
-
-    .qa-q span {
-      color: var(--theatre-gold);
-      font-family: 'Hahmlet', serif;
-      font-size: 1.2rem;
-    }
-
-    .qa-a {
-      display: flex;
-      gap: 10px;
-      color: var(--text-secondary);
-    }
-
-    .qa-a span {
-      color: var(--text-primary);
-      font-family: 'Hahmlet', serif;
-      font-size: 1.2rem;
-      font-weight: bold;
-    }
-
-    .sns-links {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .btn-sns {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 16px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
-      color: #fff;
-      font-size: 1.05rem;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .btn-sns:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 15px var(--shadow-color);
-    }
-
-    .kakao {
-      background: #fee500;
-      color: #3c1e1e;
-    }
-
-    .insta {
-      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
-    }
-
-    /* --- [탭5] 연습실 안내 --- */
+    /* =========================================================
+       8. [탭3] 연습실
+       ========================================================= */
     .studio-section {
-      margin-bottom: 50px;
+      margin-bottom: 64px;
+    }
+
+    .studio-section h3 {
+      margin: 0 0 16px;
     }
 
     .image-slider {
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      gap: 15px;
-      padding-bottom: 15px;
+      gap: 12px;
       scrollbar-width: none;
     }
 
@@ -692,9 +1000,8 @@
     .slide-item {
       flex: 0 0 100%;
       scroll-snap-align: center;
-      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 8px 20px var(--shadow-color);
+      border: 1px solid var(--line);
     }
 
     .slide-item img {
@@ -702,92 +1009,275 @@
       aspect-ratio: 16 / 9;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
-    }
-
-    .slide-item:hover img {
-      transform: scale(1.03);
     }
 
     .studio-info {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      padding: 20px;
-      border-radius: 12px;
-      margin-top: 15px;
-      font-size: 0.95rem;
-      border-left: 3px solid var(--border-light);
-      transition: border-color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.93rem;
+      color: var(--text-sub);
     }
 
-    .studio-info:hover {
-      border-color: var(--theatre-gold);
+    .studio-info p {
+      margin: 0;
+    }
+
+    .studio-info strong {
+      color: var(--accent);
+      font-weight: 500;
+      margin-right: 6px;
     }
 
     .btn-naver {
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      background: #03c75a;
-      color: #ffffff;
-      padding: 14px 20px;
-      border-radius: 8px;
-      font-weight: 700;
+      gap: 6px;
+      color: var(--heading);
+      padding: 10px 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 30px;
+      font-size: 0.85rem;
       text-decoration: none;
-      width: 100%;
-      margin-top: 15px;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
     }
 
     .btn-naver:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(3, 199, 90, 0.4);
+      background: #03c75a;
+      border-color: #03c75a;
+      color: #fff;
     }
 
-    /* --- 모달 (프로필 & 사진 공통) --- */
+    /* =========================================================
+       9. [탭4] 디렉터
+       ========================================================= */
+    .cast-board {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .cast-card {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 24px;
+      cursor: pointer;
+      background:
+        linear-gradient(120deg, var(--accent-soft), transparent 45%),
+        var(--bg-card);
+      border: 1px solid var(--line);
+      transform-style: preserve-3d;
+      transition: border-color 0.4s, box-shadow 0.4s;
+    }
+
+    .cast-card:hover {
+      border-color: var(--line-strong);
+      box-shadow: 0 0 30px var(--accent-soft);
+    }
+
+    .cast-thumb {
+      width: 88px !important;
+      height: 88px !important;
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      flex-shrink: 0;
+      padding: 3px;
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 18px var(--accent-soft);
+      transform: translateZ(30px);
+    }
+
+    .cast-info {
+      flex: 1;
+      transform: translateZ(20px);
+    }
+
+    .cast-info .en {
+      font-size: 0.64rem;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .cast-info h4 {
+      font-family: 'Hahmlet', serif;
+      margin: 0 0 4px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    .cast-info p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .cast-arrow {
+      color: var(--text-muted);
+      transition: transform 0.4s, color 0.4s;
+    }
+
+    .cast-card:hover .cast-arrow {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    /* =========================================================
+       10. [탭5] Q&A
+       ========================================================= */
+    .script-qa {
+      margin-bottom: 64px;
+      border-top: 1px solid var(--line);
+    }
+
+    .qa-item {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .qa-q,
+    .qa-a {
+      display: flex;
+      gap: 16px;
+    }
+
+    .qa-q {
+      color: var(--heading);
+      margin-bottom: 10px;
+      font-family: 'Hahmlet', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .qa-a {
+      color: var(--text-sub);
+    }
+
+    .qa-q span,
+    .qa-a span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.25;
+      width: 18px;
+      flex-shrink: 0;
+    }
+
+    .qa-q span {
+      color: var(--accent);
+    }
+
+    .qa-a span {
+      color: var(--sub-accent);
+    }
+
+    .sns-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-sns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      text-decoration: none;
+      font-size: 0.93rem;
+      color: var(--heading);
+      border: 1px solid var(--line-strong);
+      border-radius: 40px;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    .btn-sns.kakao:hover {
+      background: #fee500;
+      border-color: #fee500;
+      color: #3c1e1e;
+    }
+
+    .btn-sns.insta:hover {
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* =========================================================
+       11. 푸터
+       ========================================================= */
+    footer {
+      text-align: center;
+      padding: 44px 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--line);
+    }
+
+    footer .en {
+      display: block;
+      color: var(--accent);
+      font-size: 0.72rem;
+      margin-bottom: 8px;
+    }
+
+    /* =========================================================
+       12. 모달
+       ========================================================= */
     .modal {
       display: none;
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: var(--modal-overlay);
-      backdrop-filter: blur(8px);
+      inset: 0;
+      background: var(--overlay);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       z-index: 999;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      opacity: 0;
+      perspective: 1400px;
     }
 
     .modal.show {
       display: flex;
-      animation: modalFadeIn 0.3s forwards;
+      animation: fade 0.35s ease forwards;
     }
 
-    @keyframes modalFadeIn {
-      to {
-        opacity: 1;
-      }
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
-    /* 프로필 모달 콘텐츠 */
     .modal-content {
       background: var(--bg-card);
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       position: relative;
       max-height: 85vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 50px var(--accent-soft);
       overflow: hidden;
     }
 
-    /* 사진 확대 전용 모달 콘텐츠 (배경 투명) */
+    .modal.show .modal-content {
+      animation: pop 0.6s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: rotateX(10deg) translateY(30px) scale(0.97); }
+      to { opacity: 1; transform: none; }
+    }
+
     .modal-content.image-only {
       background: transparent;
       border: none;
@@ -796,171 +1286,330 @@
       justify-content: center;
       max-width: 90vw;
       max-height: 90vh;
+      overflow: visible;
+    }
+
+    #expandedImg {
+      max-width: 100%;
+      max-height: 85vh;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
     }
 
     .close-modal {
       position: absolute;
-      top: 15px;
-      right: 20px;
-      font-size: 2.2rem;
+      top: 12px;
+      right: 18px;
+      font-size: 1.9rem;
+      font-weight: 300;
       cursor: pointer;
       color: var(--text-muted);
       z-index: 10;
+      line-height: 1;
       transition: color 0.3s, transform 0.3s;
     }
 
     .close-modal:hover {
-      color: var(--theatre-gold);
+      color: var(--accent);
       transform: rotate(90deg);
     }
 
-    /* 💡 모바일 최적화 (반응형) */
+    .profile-head {
+      text-align: center;
+      padding: 44px 24px 28px;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at 50% 0%, var(--accent-soft), transparent 70%);
+    }
+
+    .profile-head img {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      padding: 4px;
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 24px var(--accent-soft);
+      margin-bottom: 16px;
+    }
+
+    .profile-head .en {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .profile-head h3 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+    }
+
+    .profile-head p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+    }
+
+    .profile-body {
+      padding: 26px 28px 10px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .career-group {
+      margin-bottom: 24px;
+    }
+
+    .career-group .cat {
+      font-family: 'Hahmlet', serif;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .career-group ul {
+      list-style: none;
+      padding: 0 0 0 14px;
+      margin: 0;
+      border-left: 1px solid var(--line-strong);
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .career-group li {
+      margin-bottom: 6px;
+    }
+
+    /* =========================================================
+       13. 반응형 & 접근성
+       ========================================================= */
     @media (max-width: 600px) {
-      .feature-grid {
-        grid-template-columns: 1fr;
-      }
-
-      h2 {
-        font-size: 1.5rem;
-        margin-bottom: 30px;
-      }
-
-      .content-area {
-        padding: 30px 15px;
-      }
-
       header {
-        padding: 30px 15px 15px;
+        padding: 60px 16px 96px;
+      }
+
+      .city {
+        height: 110px;
       }
 
       .header-logo {
         height: 150px;
-        margin: -40px 0;
+        margin: -42px 0;
       }
 
-      header p {
-        font-size: 0.95rem;
+      .tagline {
+        font-size: 0.98rem;
       }
 
       .theme-toggle {
-        top: 15px;
-        right: 15px;
-        width: 40px;
-        height: 40px;
-        font-size: 1rem;
+        top: 14px;
+        right: 14px;
+      }
+
+      .tabs {
+        justify-content: flex-start;
       }
 
       .tab-btn {
-        padding: 15px 2px; /* 좌우 패딩을 확 줄임 */
-        font-size: 0.9rem; /* 글자 크기 축소 */
-        letter-spacing: -0.5px; /* 자간을 좁혀 공간 확보 */
+        flex: 1 0 auto;
+        padding: 16px 12px;
+        font-size: 0.92rem;
       }
 
-      .btn-ticket {
-        padding: 18px;
-        font-size: 1.15rem;
+      .content-area {
+        padding: 48px 16px 70px;
+      }
+
+      h2 {
+        font-size: 1.45rem;
+      }
+
+      .ticket-main {
+        padding: 26px 20px;
+      }
+
+      .ticket-title {
+        font-size: 1.35rem;
+      }
+
+      .ticket-stub {
+        width: 70px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card {
+        padding: 28px 24px;
       }
 
       .highlight-quote {
-        font-size: 1.2rem;
+        font-size: 1.22rem;
       }
 
-      .script-qa {
-        padding: 20px 15px;
+      .studio-info {
+        flex-direction: column;
+        align-items: stretch;
       }
 
-      .qa-q span,
-      .qa-a span {
-        font-size: 1.1rem;
+      .btn-naver {
+        justify-content: center;
+      }
+
+      .carousel-stage {
+        height: 240px;
+        margin: -10px -16px 10px;
+      }
+
+      .cast-thumb {
+        width: 72px !important;
+        height: 72px !important;
+      }
+
+      .profile-body {
+        padding: 22px 20px 6px;
       }
     }
 
     @media (min-width: 650px) {
-      .cast-board {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
       .gallery-grid {
         grid-template-columns: repeat(3, 1fr);
       }
+    }
 
-      /* PC에서는 사진 3칸 */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001s !important;
+      }
     }
   </style>
 </head>
 
-<body>
-  <!-- 🎭 커튼콜 인트로 -->
-  <div id="intro-curtain">
-    <div class="curtain-panel curtain-left"></div>
-    <div class="curtain-text serif-text">MUSICAL THEATRE VLog</div>
-    <div class="curtain-panel curtain-right"></div>
+<body class="intro-playing">
+  <!-- 인트로 : 에메랄드 시티 -->
+  <div id="intro" aria-hidden="true">
+    <div class="intro-glow"></div>
+    <div class="intro-city"><svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" data-city="intro"></svg></div>
+    <div class="intro-text">
+      <div class="pre en">VLog Musical Theatre presents</div>
+      <span class="title">WICKED</span>
+      <div class="sub">1기 정기공연 · 위키드</div>
+      <div class="tap en">Tap to enter</div>
+    </div>
   </div>
 
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
   <div class="app-container">
-    <header>
-      <button id="theme-toggle" class="theme-toggle" aria-label="다크모드 전환"></button>
-      <img src="img_vlog_icon.png" alt="vlog 아이콘" class="header-logo" onclick="location.reload()" />
-      <p class="serif-text">당신의 가장 빛나는 순간을, VLog가 기록합니다.</p>
+    <header id="header">
+      <div class="city city-1" data-depth="6"><svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" data-city="1"></svg></div>
+      <div class="city city-2" data-depth="12"><svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" data-city="2"></svg></div>
+      <div class="city city-3" data-depth="20"><svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" data-city="3"></svg></div>
+
+      <button id="theme-toggle" class="theme-toggle" aria-label="테마 전환">
+        <span class="toggle-orb"></span><span id="toggle-label">Emerald</span>
+      </button>
+
+      <div class="header-eyebrow en">Musical Theatre Company</div>
+      <div class="logo-stage">
+        <img src="img_vlog_icon.png" alt="vlog 아이콘" class="header-logo" id="header-logo" onclick="location.reload()" />
+      </div>
+      <div class="deco-rule"><i></i></div>
+      <p class="tagline">당신의 가장 빛나는 순간을, VLog가 기록합니다.</p>
+      <div class="now-playing"><span class="dot"></span>NOW PLAYING · 1기 <b>WICKED</b></div>
     </header>
 
-    <div class="tabs">
+    <nav class="tabs">
       <button class="tab-btn active" onclick="switchTab('apply')">배우 신청</button>
       <button class="tab-btn" onclick="switchTab('gallery')">갤러리</button>
       <button class="tab-btn" onclick="switchTab('studio')">연습실</button>
       <button class="tab-btn" onclick="switchTab('staff')">디렉터</button>
       <button class="tab-btn" onclick="switchTab('qa')">Q&A</button>
-    </div>
+    </nav>
 
-    <div class="content-area" id="main-stage">
+    <main class="content-area" id="main-stage">
 
       <!-- [탭1] 배우 신청 -->
-      <div id="apply" class="tab-content active">
-        <a href="https://open.kakao.com/o/sT3v1xki" target="_blank" class="btn-ticket">
-          배우 참여하기
+      <section id="apply" class="tab-content active">
+        <a href="https://open.kakao.com/o/sT3v1xki" target="_blank" class="ticket deco tilt-soft">
+          <span class="shine"></span>
+          <div class="ticket-main">
+            <span class="en">Admit One · Casting Call</span>
+            <span class="ticket-title">배우 참여하기</span>
+            <span class="ticket-sub">카카오톡 오픈채팅으로 바로 신청하실 수 있어요</span>
+          </div>
+          <div class="ticket-stub"><small>ENTER</small><span>→</span></div>
         </a>
 
-        <h2>왜 VLog와 함께해야 할까요?</h2>
-        <div class="feature-grid">
-          <div class="feature-card">
+        <div class="section-title">
+          <span class="en">Why VLog</span>
+          <h2>왜 VLog와 함께해야 할까요?</h2>
+        </div>
+        <div class="feature-grid" data-reveal>
+          <div class="feature-card deco tilt-soft">
+            <div class="feature-num">I.</div>
             <div class="feature-title">퀄리티 있는 프로필과 무대</div>
             <p class="feature-desc">인생에 남을 멋진 배역 프로필과 완성도 높은 무대를 함께 만들어갑니다.</p>
           </div>
-          <div class="feature-card">
+          <div class="feature-card deco tilt-soft">
+            <div class="feature-num">II.</div>
             <div class="feature-title">과정의 '재미' 보장</div>
             <p class="feature-desc">결과도 중요하지만, 연습하는 매 순간이 즐겁고 행복한 과정을 약속합니다.</p>
           </div>
-          <div class="feature-card">
+          <div class="feature-card deco tilt-soft">
+            <div class="feature-num">III.</div>
             <div class="feature-title">책임 있는 운영 (보강제도)</div>
             <p class="feature-desc">피치 못할 결석에도 안심하세요. 다양한 보강 제도로 끝까지 책임집니다.</p>
           </div>
-          <div class="feature-card">
+          <div class="feature-card deco tilt-soft">
+            <div class="feature-num">IV.</div>
             <div class="feature-title">'기록'에 진심인 극단</div>
             <p class="feature-desc">땀 흘리는 연습부터 무대 위 모습까지, 소중한 순간들을 빠짐없이 기록합니다.</p>
           </div>
         </div>
 
-        <div class="highlight-box">
-          <p class="highlight-quote">"당신의 가장 빛나는 순간을 VLog가 기록합니다."</p>
-          <p style="font-size: 0.95rem; color:var(--text-secondary); margin-bottom: 25px;">더 궁금한 점이 있다면 언제든 편하게 DM으로 문의해
-            주세요 :)</p>
+        <div class="highlight-box" data-reveal>
+          <p class="highlight-quote">당신의 가장 빛나는 순간을<br>VLog가 기록합니다.</p>
+          <p class="desc">더 궁금한 점이 있다면 언제든 편하게 DM으로 문의해 주세요 :)</p>
           <a href="https://instagram.com/vlog_musical" target="_blank" class="insta-link">인스타그램 @vlog_musical</a>
         </div>
 
-        <h2>공연 포스터</h2>
-        <div class="poster-wrapper">
-          <img src="img_wicked.png" alt="모집 포스터" class="poster-img" />
+        <div class="section-title">
+          <span class="en">Now Playing</span>
+          <h2>공연 포스터</h2>
         </div>
-      </div>
+        <p class="poster-caption">1기 정기공연 &lt;위키드&gt;</p>
+        <div data-reveal>
+          <div class="poster-wrapper tilt-soft">
+            <div class="inner"><img src="img_wicked.png" alt="모집 포스터" class="poster-img" /></div>
+          </div>
+        </div>
+      </section>
 
-      <!-- 📸 [탭2] 갤러리 (신규 추가) -->
-      <div id="gallery" class="tab-content">
-        <h2>갤러리</h2>
-        <!-- <p style="text-align:center; color:var(--text-secondary); margin-bottom:40px; font-weight:500;">무대 위에서 가장 빛났던 단원들의 순간입니다.</p> -->
+      <!-- [탭2] 갤러리 -->
+      <section id="gallery" class="tab-content">
+        <div class="section-title">
+          <span class="en">Gallery</span>
+          <h2>갤러리</h2>
+        </div>
 
-        <!-- 1기 사진 섹션 (예시) -->
+        <!-- 3D 회전 무대 (아래 사진들로 자동 생성) -->
+        <div class="carousel-stage" id="carousel-stage">
+          <div class="carousel-ring" id="carousel-ring"></div>
+        </div>
+        <p class="carousel-hint">좌우로 드래그해 둘러보세요</p>
+
+        <!-- 사진 추가는 여기에! (회전 무대에도 자동 반영) -->
         <div class="gallery-section">
-          <h3 class="serif-text">1기</h3>
+          <h3 class="serif-text">1기 <small>WICKED</small></h3>
           <div class="gallery-grid">
             <div class="gallery-item" onclick="openImageModal('img_vlog_first_1.jpg')">
               <img src="img_vlog_first_1.jpg" alt="1기 활동사진 1">
@@ -985,23 +1634,25 @@
             </div>
           </div>
         </div>
-
-      </div>
+      </section>
 
       <!-- [탭3] 연습실 -->
-      <div id="studio" class="tab-content">
-        <h2>연습실</h2>
-        <div class="studio-section">
+      <section id="studio" class="tab-content">
+        <div class="section-title">
+          <span class="en">Rehearsal Studio</span>
+          <h2>연습실</h2>
+        </div>
+        <div class="studio-section" data-reveal>
           <h3>탄성연기스튜디오</h3>
           <div class="image-slider">
             <div class="slide-item"><img src="img_tansung_studio_1.jpg" alt="탄성 스튜디오 사진 1"></div>
           </div>
           <div class="studio-info">
-            <p><strong>📍 위치:</strong> 서울 동작구 사당로 277 지하1층</p>
-            <a href="https://naver.me/FGERRLLL" target="_blank" class="btn-naver">🗺️ 네이버 지도에서 보기</a>
+            <p><strong>위치</strong> 서울 동작구 사당로 277 지하1층</p>
+            <a href="https://naver.me/FGERRLLL" target="_blank" class="btn-naver">네이버 지도 ↗</a>
           </div>
         </div>
-        <div class="studio-section">
+        <div class="studio-section" data-reveal>
           <h3>오로라스튜디오</h3>
           <div class="image-slider">
             <div class="slide-item"><img src="img_aurora_studio_1.jpg" alt="오로라 스튜디오 사진 1"></div>
@@ -1013,91 +1664,104 @@
             <div class="slide-item"><img src="img_aurora_studio_7.jpg" alt="오로라 스튜디오 사진 7"></div>
           </div>
           <div class="studio-info">
-            <p><strong>📍 위치:</strong> 서울 성북구 동선동1가 85-101</p>
-            <a href="https://naver.me/FCZYfc9y" target="_blank" class="btn-naver">🗺️ 네이버 지도에서 보기</a>
+            <p><strong>위치</strong> 서울 성북구 동선동1가 85-101</p>
+            <a href="https://naver.me/FCZYfc9y" target="_blank" class="btn-naver">네이버 지도 ↗</a>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- [탭4] DIRECTOR -->
-      <div id="staff" class="tab-content">
-        <h2>디렉터</h2>
-        <div class="cast-board">
-          <div class="cast-card" onclick="openModal('staff1')">
+      <!-- [탭4] 디렉터 -->
+      <section id="staff" class="tab-content">
+        <div class="section-title">
+          <span class="en">Creative Team</span>
+          <h2>디렉터</h2>
+        </div>
+        <div class="cast-board" data-reveal>
+          <div class="cast-card deco tilt-soft" onclick="openModal('staff1')">
             <img src="img_teacher_director.jpg" alt="신가연" class="cast-thumb" />
             <div class="cast-info">
+              <span class="en">Director</span>
               <h4>신가연</h4>
               <p>총괄 연출</p>
             </div>
+            <span class="cast-arrow">→</span>
           </div>
-          <div class="cast-card" onclick="openModal('staff2')">
+          <div class="cast-card deco tilt-soft" onclick="openModal('staff2')">
             <img src="img_teacher_vocal.jpg" alt="추소영" class="cast-thumb" />
             <div class="cast-info">
+              <span class="en">Music &amp; Acting</span>
               <h4>추소영</h4>
               <p>음악 & 연기 감독</p>
             </div>
+            <span class="cast-arrow">→</span>
           </div>
-          <div class="cast-card" onclick="openModal('staff3')">
+          <div class="cast-card deco tilt-soft" onclick="openModal('staff3')">
             <img src="img_teacher_dance.png" alt="김동은" class="cast-thumb" />
             <div class="cast-info">
+              <span class="en">Choreography</span>
               <h4>김동은</h4>
               <p>안무 감독</p>
             </div>
+            <span class="cast-arrow">→</span>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- [탭5] Q&A -->
-      <div id="qa" class="tab-content">
-        <h2>자주 묻는 질문</h2>
-        <div class="script-qa">
+      <section id="qa" class="tab-content">
+        <div class="section-title">
+          <span class="en">Q &amp; A</span>
+          <h2>자주 묻는 질문</h2>
+        </div>
+        <div class="script-qa" data-reveal>
           <div class="qa-item">
-            <div class="qa-q"><span>Q.</span>
+            <div class="qa-q"><span>Q</span>
               <div>뮤지컬 경험이 없는데 괜찮나요?</div>
             </div>
-            <div class="qa-a"><span>A.</span>
+            <div class="qa-a"><span>A</span>
               <div>물론이죠! VLog는 일반인/직장인 아마추어 극단입니다 :)<br />하지만 열정적으로 최선을 다해주셔야 합니다!</div>
             </div>
           </div>
           <div class="qa-item">
-            <div class="qa-q"><span>Q.</span>
+            <div class="qa-q"><span>Q</span>
               <div>노래, 연기, 춤 다 못하는데 괜찮나요?</div>
             </div>
-            <div class="qa-a"><span>A.</span>
-              <div>노래, 연기, 춤 모두 전문 코치님들께서 부족한 부분 하나하나씩 채워드리고, 가르쳐드릴겁니다!<br />뮤지컬은 혼자가 아닌 함께 만들어갑니다. 걱정말고 지원해주세요!</div>
+            <div class="qa-a"><span>A</span>
+              <div>노래, 연기, 춤 모두 전문 코치님들께서 부족한 부분 하나하나씩 채워드리고, 가르쳐드릴겁니다!<br />뮤지컬은 혼자가 아닌 함께 만들어갑니다. 걱정말고
+                지원해주세요!</div>
             </div>
           </div>
           <div class="qa-item">
-            <div class="qa-q"><span>Q.</span>
+            <div class="qa-q"><span>Q</span>
               <div>공연제작비는 무엇인가요?</div>
             </div>
-            <div class="qa-a"><span>A.</span>
-              <div>공연을 올리기 위해 들어가는 제작비를 말하며, 공연장 대관, 무대 제작, 음향, 조명 등 좋은 퀄리티의 공연을 올리실 수 있도록 단원분들께서 내시는 비용 그 이상으로 제공해드릴
-                예정입니다.</div>
+            <div class="qa-a"><span>A</span>
+              <div>공연을 올리기 위해 들어가는 제작비를 말하며, 공연장 대관, 무대 제작, 음향, 조명 등 좋은 퀄리티의 공연을 올리실 수 있도록 단원분들께서 내시는 비용 그 이상으로
+                제공해드릴 예정입니다.</div>
             </div>
           </div>
           <div class="qa-item">
-            <div class="qa-q"><span>Q.</span>
+            <div class="qa-q"><span>Q</span>
               <div>오디션을 꼭 봐야하나요?</div>
             </div>
-            <div class="qa-a"><span>A.</span>
-              <div>더블캐스팅 구조로, 한 배역에 2명 캐스팅됩니다.<br />원하시는 배역의 지원자가 2명이 넘는다면 공정하게 오디션을 통해 캐스팅 될 수 밖에 없습니다!<br />배역이 정해져야
-                연습이 제대로 되기 때문에 3주차에 오디션을 보고 다음날 바로 배역이 발표됩니다 :)</div>
+            <div class="qa-a"><span>A</span>
+              <div>더블캐스팅 구조로, 한 배역에 2명 캐스팅됩니다.<br />원하시는 배역의 지원자가 2명이 넘는다면 공정하게 오디션을 통해 캐스팅 될 수 밖에
+                없습니다!<br />배역이 정해져야 연습이 제대로 되기 때문에 3주차에 오디션을 보고 다음날 바로 배역이 발표됩니다 :)</div>
             </div>
           </div>
         </div>
 
         <h3>문의 채널</h3>
         <div class="sns-links">
-          <a href="https://open.kakao.com/o/sT3v1xki" target="_blank" class="btn-sns kakao">💬 카카오톡 오픈채팅 문의</a>
-          <a href="https://instagram.com/vlog_musical" target="_blank" class="btn-sns insta">📸 인스타그램 @vlog_musical</a>
+          <a href="https://open.kakao.com/o/sT3v1xki" target="_blank" class="btn-sns kakao">카카오톡 오픈채팅</a>
+          <a href="https://instagram.com/vlog_musical" target="_blank" class="btn-sns insta">인스타그램</a>
         </div>
-      </div>
+      </section>
 
-    </div>
+    </main>
 
-    <footer
-      style="text-align:center; padding:40px 20px; font-size:0.85rem; color:var(--text-muted); background:var(--bg-secondary); font-family: 'Hahmlet', serif;">
+    <footer>
+      <span class="en">Musical Theatre VLog</span>
       &copy; 2026 MUSICAL THEATRE VLog. All rights reserved.
     </footer>
   </div>
@@ -1110,59 +1774,290 @@
     </div>
   </div>
 
-  <!-- 📸 이미지 확대 팝업 (갤러리용) -->
+  <!-- 이미지 확대 팝업 -->
   <div id="imageModal" class="modal" onclick="closeImageModal(event)">
     <div class="modal-content image-only">
-      <!-- X 버튼 -->
-      <span class="close-modal" style="top:-40px; right:0; color:#fff;"
+      <span class="close-modal" style="top:-42px; right:0; color:#fff;"
         onclick="document.getElementById('imageModal').classList.remove('show')">&times;</span>
-      <!-- 이미지 (width:100% -> max-width:100%로 변경, 클릭 방지 이동) -->
-      <img id="expandedImg" src="" onclick="event.stopPropagation()"
-        style="max-width:100%; max-height:85vh; border-radius:12px; display:block; margin:0 auto; box-shadow:0 10px 40px rgba(0,0,0,0.8);">
+      <img id="expandedImg" src="" alt="확대 사진" onclick="event.stopPropagation()">
     </div>
   </div>
 
   <script>
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.body.classList.add('show-started');
-        setTimeout(() => {
-          document.getElementById('intro-curtain').style.display = 'none';
-        }, 1800);
-      }, 500);
-    });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    let savedTheme = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-
-    themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-    });
-
-    function switchTab(tabId) {
-      const stage = document.getElementById('main-stage');
-      stage.classList.add('scene-changing');
-
-      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
-      const targetBtn = Array.from(document.querySelectorAll(".tab-btn")).find(btn => btn.getAttribute("onclick").includes(tabId));
-      if (targetBtn) targetBtn.classList.add("active");
-
-      setTimeout(() => {
-        document.querySelectorAll(".tab-content").forEach(content => content.classList.remove("active"));
-        document.getElementById(tabId).classList.add("active");
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        stage.classList.remove('scene-changing');
-      }, 400);
+    /* ---------- 에메랄드 시티 실루엣 생성 ---------- */
+    function rng(seed) {
+      return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     }
 
+    function cityPath(seed, H, maxH, minW, maxW) {
+      const r = rng(seed);
+      let x = -20, d = '';
+      while (x < 1220) {
+        const w = minW + r() * (maxW - minW);
+        const center = 1 - Math.abs((x + w / 2) - 600) / 700; // 가운데로 갈수록 높게
+        const h = maxH * (0.25 + 0.75 * Math.pow(Math.max(center, 0), 1.6)) * (0.6 + r() * 0.4);
+        const spire = h * (0.25 + r() * 0.35);
+        const base = H;
+        const top = base - h;
+        // 탑 모양: 몸통 + 좁아지는 어깨 + 뾰족한 첨탑
+        d += `M${x},${base} L${x},${top} L${x + w * 0.2},${top - spire * 0.3} L${x + w * 0.5},${top - spire} L${x + w * 0.8},${top - spire * 0.3} L${x + w},${top} L${x + w},${base} Z `;
+        x += w * (0.7 + r() * 0.5);
+      }
+      return d;
+    }
+
+    function drawCity(svg, seed, H, maxH, minW, maxW) {
+      svg.innerHTML = `<path d="${cityPath(seed, H, maxH, minW, maxW)}"/>`;
+    }
+
+    drawCity(document.querySelector('[data-city="1"]'), 11, 150, 110, 40, 90);
+    drawCity(document.querySelector('[data-city="2"]'), 29, 150, 95, 30, 70);
+    drawCity(document.querySelector('[data-city="3"]'), 47, 150, 80, 22, 55);
+
+    const introSvg = document.querySelector('[data-city="intro"]');
+    introSvg.innerHTML = `
+      <defs>
+        <linearGradient id="ig1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3fd680" stop-opacity=".55"/><stop offset="1" stop-color="#0b3a22" stop-opacity=".2"/>
+        </linearGradient>
+        <linearGradient id="ig2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7dffb4" stop-opacity=".9"/><stop offset="1" stop-color="#0f5a33" stop-opacity=".6"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#ig1)" d="${cityPath(5, 300, 230, 50, 110)}"/>
+      <path fill="url(#ig2)" stroke="#a8ffd0" stroke-opacity=".6" d="${cityPath(17, 300, 170, 30, 70)}"/>`;
+
+    /* ---------- 테마 : 에메랄드 ↔ 핑크 ---------- */
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const toggleLabel = document.getElementById('toggle-label');
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem('theme') || 'dark'; } catch (e) { }
+    applyTheme(savedTheme);
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      toggleLabel.textContent = t === 'dark' ? 'Emerald' : 'Pink';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) { }
+    });
+
+    /* ---------- 배경 : 에메랄드 반짝임 / 핑크 버블 ---------- */
+    const cvs = document.getElementById('fx-canvas');
+    const ctx = cvs.getContext('2d');
+    let W = 0, H = 0;
+    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+    function resizeCanvas() {
+      W = window.innerWidth; H = window.innerHeight;
+      cvs.width = W * DPR; cvs.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const motes = [];
+    const COUNT = reduceMotion ? 0 : (W < 600 ? 18 : 30);
+    for (let i = 0; i < COUNT; i++) {
+      motes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        s: Math.random() * 1 + 0.5,
+        vy: -(Math.random() * 0.25 + 0.08),
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+
+    function drawSparkle(x, y, r) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - r * 3);
+      ctx.quadraticCurveTo(x, y, x + r * 3, y);
+      ctx.quadraticCurveTo(x, y, x, y + r * 3);
+      ctx.quadraticCurveTo(x, y, x - r * 3, y);
+      ctx.quadraticCurveTo(x, y, x, y - r * 3);
+      ctx.fill();
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      for (const m of motes) {
+        m.y += m.vy; m.ph += 0.015;
+        m.x += Math.sin(m.ph) * 0.2;
+        if (m.y < -20) { m.y = H + 20; m.x = Math.random() * W; }
+        const tw = (Math.sin(m.ph * 2.3) + 1) / 2;
+        if (dark) {
+          // 에메랄드 반짝임
+          ctx.globalAlpha = 0.15 + tw * 0.5;
+          ctx.fillStyle = '#7dffb4';
+          drawSparkle(m.x, m.y, m.s * (0.6 + tw * 0.6));
+        } else {
+          // 핑크 비눗방울
+          const r = m.s * 9;
+          ctx.globalAlpha = 0.35;
+          const g = ctx.createRadialGradient(m.x - r * 0.35, m.y - r * 0.35, r * 0.1, m.x, m.y, r);
+          g.addColorStop(0, 'rgba(255,255,255,0.9)');
+          g.addColorStop(0.5, 'rgba(255,190,220,0.15)');
+          g.addColorStop(1, 'rgba(230,120,180,0.35)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(m.x, m.y, r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    /* ---------- 인트로 ---------- */
+    let introDone = false;
+    function enterShow() {
+      if (introDone) return;
+      introDone = true;
+      document.body.classList.add('show-started');
+      setTimeout(() => {
+        document.getElementById('intro').style.display = 'none';
+        document.body.classList.remove('intro-playing');
+      }, 1400);
+    }
+    document.getElementById('intro').addEventListener('click', enterShow);
+    window.addEventListener('load', () => setTimeout(enterShow, reduceMotion ? 0 : 3200));
+    setTimeout(enterShow, 6000);
+
+    /* ---------- 헤더 3D 패럴랙스 (마우스/스크롤) ---------- */
+    const logo = document.getElementById('header-logo');
+    const cities = document.querySelectorAll('.city');
+    let mx = 0, my = 0;
+    function updateParallax() {
+      const sy = Math.min(window.scrollY, 400);
+      cities.forEach(c => {
+        const d = +c.dataset.depth;
+        c.style.transform = `translate3d(${mx * d}px, ${sy * d * 0.012}px, 0)`;
+      });
+      logo.style.transform = `rotateY(${mx * 10}deg) rotateX(${-my * 8}deg)`;
+    }
+    if (!reduceMotion) {
+      window.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        mx = (e.clientX / window.innerWidth - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+        updateParallax();
+      });
+      window.addEventListener('scroll', updateParallax, { passive: true });
+    }
+
+    /* ---------- 탭 전환 ---------- */
+    let switching = false;
+    function switchTab(tabId) {
+      const current = document.querySelector('.tab-content.active');
+      if (switching || (current && current.id === tabId)) return;
+      switching = true;
+      const stage = document.getElementById('main-stage');
+
+      const buttons = Array.from(document.querySelectorAll('.tab-btn'));
+      buttons.forEach(btn => btn.classList.remove('active'));
+      const targetBtn = buttons.find(btn => btn.getAttribute('onclick').includes(tabId));
+      if (targetBtn) {
+        targetBtn.classList.add('active');
+        targetBtn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      }
+
+      stage.classList.add('scene-out');
+      setTimeout(() => {
+        stage.classList.remove('scene-out');
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active', 'entering'));
+        document.getElementById(tabId).classList.add('active', 'entering');
+        const tabsTop = document.querySelector('.tabs').offsetTop;
+        if (window.scrollY > tabsTop) window.scrollTo({ top: tabsTop, behavior: 'instant' });
+        if (tabId === 'gallery') layoutCarousel();
+        switching = false;
+      }, reduceMotion ? 0 : 300);
+    }
+
+    /* ---------- 스크롤 등장 ---------- */
+    const revealIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('[data-reveal]').forEach(el => revealIO.observe(el));
+
+    /* ---------- 갤러리 3D 회전 무대 ---------- */
+    const ring = document.getElementById('carousel-ring');
+    const stageEl = document.getElementById('carousel-stage');
+    let ringAngle = 0, ringRadius = 0, dragging = false, dragMoved = false, lastX = 0, velocity = 0;
+
+    function buildCarousel() {
+      const imgs = Array.from(document.querySelectorAll('#gallery .gallery-item img'));
+      ring.innerHTML = '';
+      imgs.forEach(img => {
+        const face = document.createElement('div');
+        face.className = 'carousel-face';
+        const im = document.createElement('img');
+        im.src = img.getAttribute('src');
+        im.alt = img.alt;
+        face.appendChild(im);
+        face.addEventListener('click', () => { if (!dragMoved) openImageModal(img.getAttribute('src')); });
+        ring.appendChild(face);
+      });
+      if (!imgs.length) stageEl.style.display = 'none';
+    }
+
+    function layoutCarousel() {
+      const faces = Array.from(ring.children);
+      const n = faces.length;
+      if (!n) return;
+      const small = stageEl.clientWidth < 520;
+      const fw = small ? 124 : 170;
+      const fh = Math.round(fw * 1.3);
+      ringRadius = n < 3 ? fw : Math.round((fw / 2) / Math.tan(Math.PI / n)) + (small ? 16 : 28);
+      faces.forEach((f, i) => {
+        f.style.width = fw + 'px';
+        f.style.height = fh + 'px';
+        f.style.left = -fw / 2 + 'px';
+        f.style.transform = `rotateY(${(360 / n) * i}deg) translateZ(${ringRadius}px)`;
+      });
+      applyRing();
+    }
+
+    function applyRing() {
+      ring.style.transform = `translateZ(${-ringRadius}px) rotateY(${ringAngle}deg)`;
+    }
+
+    stageEl.addEventListener('pointerdown', e => { dragging = true; dragMoved = false; lastX = e.clientX; velocity = 0; });
+    window.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      if (Math.abs(dx) > 2) dragMoved = true;
+      lastX = e.clientX;
+      velocity = dx * 0.3;
+      ringAngle += velocity;
+      applyRing();
+    });
+    window.addEventListener('pointerup', () => { dragging = false; setTimeout(() => { dragMoved = false; }, 50); });
+
+    function spinLoop() {
+      if (document.getElementById('gallery').classList.contains('active') && !dragging && !reduceMotion) {
+        velocity *= 0.94;
+        ringAngle += Math.abs(velocity) > 0.05 ? velocity : -0.1;
+        applyRing();
+      }
+      requestAnimationFrame(spinLoop);
+    }
+
+    buildCarousel();
+    layoutCarousel();
+    requestAnimationFrame(spinLoop);
+    window.addEventListener('resize', layoutCarousel);
+
+    /* ---------- 디렉터 프로필 ---------- */
     const staffData = {
       staff1: {
         name: "신가연",
         role: "총괄 연출",
+        en: "Director",
         img: "img_teacher_director.jpg",
         career: [
           { category: "학력", items: ["중앙대학교 첨단영상대학원 영상학과 연출 석사 졸업"] },
@@ -1174,6 +2069,7 @@
       staff2: {
         name: "추소영",
         role: "음악 & 연기 코치",
+        en: "Music & Acting",
         img: "img_teacher_vocal.jpg",
         career: [
           { category: "방송", items: ["2017 웹드라마 <굿모닝 이층버스> 학생 단역", "2026 단편영화 <이벤트> 지수 역"] },
@@ -1184,6 +2080,7 @@
       staff3: {
         name: "김동은",
         role: "안무 코치",
+        en: "Choreography",
         img: "img_teacher_dance.png",
         career: [
           { category: "뮤지컬", items: ["2022 <아리아라리> 뭉치役", "2023 <점프점프> 멀티役", "2024 <청아> 기장役", "2024 <아이스웨어> 멀티役", "2024 <나도밤나무> 호랑이役", "2024 <너와나 이곳의 우리> 홍준役", "2025 <쇼미더스쿨> 다임役"] },
@@ -1192,61 +2089,67 @@
       }
     };
 
-    function openModal(id) {
-      const data = staffData[id];
-      const careerHtml = data.career.map(group => `
-        <div style="margin-bottom: 20px;">
-          <div style="font-family:'Hahmlet', serif; color:var(--theatre-gold); font-size:1.1rem; border-bottom:1px solid var(--border-color); padding-bottom:5px; margin-bottom:10px;">[${group.category}]</div>
-          <ul style="padding-left:20px; font-size:0.95rem; color:var(--text-primary); line-height:1.6; margin:0;">
-            ${group.items.map(item => `<li style="margin-bottom:4px;">${item}</li>`).join("")}
-          </ul>
-        </div>
-      `).join("");
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-      const html = `
-        <div style="text-align:center; padding:40px 20px 20px 20px; border-bottom:3px solid var(--theatre-gold); background:var(--bg-tertiary);">
-          <img src="${data.img}" alt="${data.name}" style="width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:15px; border:2px solid var(--theatre-gold); box-shadow:0 10px 20px var(--shadow-color);">
-          <h3 style="color:var(--text-heading); margin:0 0 5px 0; font-size:1.6rem; font-family:'Hahmlet', serif;">${data.name}</h3>
-          <p style="color:var(--theatre-gold); font-weight:600; margin:0; font-size:1rem;">${data.role}</p>
+    function openModal(id) {
+      const d = staffData[id];
+      const careerHtml = d.career.map(g => `
+        <div class="career-group">
+          <div class="cat">${esc(g.category)}</div>
+          <ul>${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+        </div>`).join('');
+
+      document.getElementById('modalData').innerHTML = `
+        <div class="profile-head">
+          <img src="${d.img}" alt="${d.name}">
+          <span class="en">${esc(d.en)}</span>
+          <h3>${d.name}</h3>
+          <p>${d.role}</p>
         </div>
-        <div style="padding:25px 30px; overflow-y:auto; flex:1; background:var(--bg-card);">
-          ${careerHtml}
-        </div>
-      `;
-      document.getElementById("modalData").innerHTML = html;
-      document.getElementById("staffModal").classList.add("show");
+        <div class="profile-body">${careerHtml}</div>`;
+      document.getElementById('staffModal').classList.add('show');
     }
 
     function closeModal(e) {
-      if (e.target.id === "staffModal") {
-        document.getElementById("staffModal").classList.remove("show");
-      }
+      if (e.target.id === 'staffModal') document.getElementById('staffModal').classList.remove('show');
     }
 
-    // 📸 갤러리 이미지 모달 띄우기
     function openImageModal(src) {
       document.getElementById('expandedImg').src = src;
       document.getElementById('imageModal').classList.add('show');
     }
 
-    // 📸 갤러리 이미지 모달 닫기
     function closeImageModal(e) {
-      document.getElementById("imageModal").classList.remove("show");
+      document.getElementById('imageModal').classList.remove('show');
     }
 
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show'));
+    });
+
+    /* ---------- 연습실 자동 슬라이드 ---------- */
     setInterval(() => {
-      const activeSliders = document.querySelectorAll('.tab-content.active .image-slider');
-      activeSliders.forEach(slider => {
+      document.querySelectorAll('.tab-content.active .image-slider').forEach(slider => {
         const slideItem = slider.querySelector('.slide-item');
         if (!slideItem) return;
-        const step = slideItem.clientWidth + 15;
+        const step = slideItem.clientWidth + 12;
         if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 20) {
           slider.scrollTo({ left: 0, behavior: 'smooth' });
         } else {
           slider.scrollBy({ left: step, behavior: 'smooth' });
         }
       });
-    }, 4000);
+    }, 4500);
+  </script>
+
+  <!-- 3D 틸트 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+  <script>
+    if (window.VanillaTilt && !reduceMotion) {
+      VanillaTilt.init(document.querySelectorAll('.tilt-soft'), {
+        max: 6, speed: 800, glare: true, 'max-glare': 0.1, scale: 1.01, perspective: 1200
+      });
+    }
   </script>
 </body>
 
