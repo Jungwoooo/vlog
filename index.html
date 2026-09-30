@@ -192,7 +192,7 @@
       text-align: center;
       color: #dff5e8;
       z-index: 2;
-      margin-bottom: 18vh;
+      margin-bottom: 30vh;
       padding: 0 20px;
     }
 
@@ -224,6 +224,18 @@
       color: #b7d9c5;
       opacity: 0;
       animation: fadeUp 1s ease 1.8s forwards;
+    }
+
+    .intro-text .season {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 6px 14px;
+      border: 1px solid rgba(63, 214, 128, 0.45);
+      border-radius: 30px;
+      font-size: 0.66rem;
+      color: #7fe3a9;
+      opacity: 0;
+      animation: fadeUp 1s ease 2.1s forwards;
     }
 
     .intro-text .tap {
@@ -557,14 +569,14 @@
     .section-title::after {
       content: '';
       display: block;
-      width: 64px;
-      height: 18px;
-      margin: 16px auto 0;
+      width: 90px;
+      height: 9px;
+      margin: 18px auto 0;
       background:
-        repeating-conic-gradient(from -60deg at 50% 100%, var(--accent) 0 1.2deg, transparent 1.2deg 12deg);
-      -webkit-mask: radial-gradient(circle at 50% 100%, #000 17px, transparent 18px);
-      mask: radial-gradient(circle at 50% 100%, #000 17px, transparent 18px);
-      opacity: 0.8;
+        linear-gradient(45deg, transparent 42%, var(--accent) 43% 57%, transparent 58%) center / 9px 9px no-repeat,
+        linear-gradient(-45deg, transparent 42%, var(--accent) 43% 57%, transparent 58%) center / 9px 9px no-repeat,
+        linear-gradient(90deg, transparent, var(--accent) 45%, transparent 45%, transparent 55%, var(--accent) 55%, transparent) center / 100% 1px no-repeat;
+      opacity: 0.85;
     }
 
     h3 {
@@ -816,6 +828,17 @@
     }
 
     /* 포스터 — 아치형 에메랄드 프레임 */
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      vertical-align: middle;
+      animation: pulse 2s infinite;
+    }
+
     .poster-caption {
       text-align: center;
       margin: -24px 0 30px;
@@ -1499,9 +1522,10 @@
     <div class="intro-glow"></div>
     <div class="intro-city"><svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" data-city="intro"></svg></div>
     <div class="intro-text">
-      <div class="pre en">VLog Musical Theatre presents</div>
-      <span class="title">WICKED</span>
-      <div class="sub">1기 정기공연 · 위키드</div>
+      <div class="pre en">Musical Theatre</div>
+      <span class="title">VLog</span>
+      <div class="sub">당신의 가장 빛나는 순간을 기록합니다</div>
+      <div class="season en">Season 1 · Now on Stage</div>
       <div class="tap en">Tap to enter</div>
     </div>
   </div>
@@ -1524,7 +1548,7 @@
       </div>
       <div class="deco-rule"><i></i></div>
       <p class="tagline">당신의 가장 빛나는 순간을, VLog가 기록합니다.</p>
-      <div class="now-playing"><span class="dot"></span>NOW PLAYING · 1기 <b>WICKED</b></div>
+      <div class="now-playing"><span class="dot"></span><b>SEASON 1</b> · 1기 진행중</div>
     </header>
 
     <nav class="tabs">
@@ -1586,7 +1610,7 @@
           <span class="en">Now Playing</span>
           <h2>공연 포스터</h2>
         </div>
-        <p class="poster-caption">1기 정기공연 &lt;위키드&gt;</p>
+                <p class="poster-caption"><span class="live-dot"></span>지금 무대를 준비하고 있는 1기 공연</p>
         <div data-reveal>
           <div class="poster-wrapper tilt-soft">
             <div class="inner"><img src="img_wicked.png" alt="모집 포스터" class="poster-img" /></div>
@@ -1609,7 +1633,7 @@
 
         <!-- 사진 추가는 여기에! (회전 무대에도 자동 반영) -->
         <div class="gallery-section">
-          <h3 class="serif-text">1기 <small>WICKED</small></h3>
+          <h3 class="serif-text">1기 <small>SEASON 1 · 진행중</small></h3>
           <div class="gallery-grid">
             <div class="gallery-item" onclick="openImageModal('img_vlog_first_1.jpg')">
               <img src="img_vlog_first_1.jpg" alt="1기 활동사진 1">
